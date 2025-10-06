@@ -6,9 +6,13 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
+    "test:factory": "hardhat test test/BetFactory.test.js",
+    "test:oracle": "hardhat test test/MockOracle.test.js",
+    "test:escrow": "hardhat test test/BetEscrow.test.js",
     "node": "hardhat node",
     "deploy": "hardhat run scripts/deploy.js",
-    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+    "deploy:phase2": "hardhat run scripts/deployPhase2.js",
+    "deploy:sepolia": "hardhat run scripts/deployPhase2.js --network sepolia"
   },
   "keywords": [
     "solidity",
