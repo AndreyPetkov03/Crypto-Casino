@@ -1,0 +1,266 @@
+🎯 PROJECT PLAN – “Decentralized Prediction Market (Portfolio Version)”
+1️⃣ GOAL
+
+Build a testnet-only decentralized prediction app where:
+
+A user can create a bet about a clear, verifiable event (e.g., “BTC price above $70k on Nov 1?”).
+
+Another user can join the bet by taking the opposite side.
+
+Both users stake testnet tokens (e.g., ETH on Sepolia).
+
+After the resolution time, an oracle or mock oracle determines the winner.
+
+The winner gets the combined stake (minus a small fee, if any).
+
+All interactions use testnet tokens only — no real money involved.
+
+This project is for portfolio/demo purposes only — not a real gambling service.
+
+2️⃣ TECH STACK REQUIREMENTS
+🧠 Smart Contracts
+
+Language: Solidity (v0.8.x)
+
+Framework: Hardhat
+
+Libraries: OpenZeppelin (Ownable, ReentrancyGuard, ECDSA)
+
+Chain: Arbitrum Sepolia or Ethereum Sepolia testnet
+
+Tokens: native ETH or ERC-20 mock stablecoin (optional)
+
+Oracle: Mock oracle contract for local testing + optional Chainlink Functions integration (for realism)
+
+Unit tests: Hardhat + Chai
+
+Contracts required:
+
+BetFactory – creates and tracks individual bets.
+
+BetEscrow (Bet) – holds funds for a single bet, allows join/cancel, and oracle resolution.
+
+Each bet stores:
+
+Maker address, taker address
+
+Stakes
+
+Event description
+
+Resolution timestamp
+
+Oracle result (boolean)
+
+Winner address
+
+Bet state (Open, Matched, Resolved, Cancelled)
+
+🌐 Frontend (dApp)
+
+Framework: Next.js (React) with TypeScript
+
+Styling: TailwindCSS
+
+Wallet integration: Wagmi + RainbowKit or Web3Modal
+
+Blockchain client: ethers.js
+
+Network: Sepolia testnet (no mainnet support)
+
+Pages/components:
+
+Home / Open Bets List
+
+Create Bet Form
+
+Join Bet Page
+
+My Bets Dashboard
+
+Resolve (Oracle Admin) page (restricted to oracle address)
+
+Bonus: add mock data feed for realism (temperature, crypto price, etc.)
+
+🧩 Backend / Data Indexing
+
+For simplicity, start fully on-chain (read contract events).
+
+Optionally use The Graph (subgraph) to index and query bets efficiently.
+
+If backend is desired, use Node.js + Express + MongoDB or Supabase to store bet metadata for UI display.
+
+⚙️ Infrastructure
+
+Testnet deployment: Hardhat scripts + .env configuration
+
+Frontend hosting: Vercel or Netlify (public demo)
+
+Smart contract verification: Verify on Etherscan (testnet)
+
+Version control: GitHub repo with clear README
+
+Optional CI/CD: GitHub Actions (auto deploy frontend + run tests)
+
+3️⃣ FEATURES TO IMPLEMENT (MVP SCOPE)
+🧾 Create Bet
+
+User enters:
+
+Event name / description
+
+Resolution time
+
+Wager amount
+
+Expected condition (Yes/No)
+
+Contract deployed via BetFactory, user sends stake.
+
+🤝 Join Bet
+
+Another wallet can join an open bet by sending the matching stake.
+
+🕒 Cancel Bet
+
+Maker can cancel before it’s matched.
+
+🧠 Resolve Bet
+
+After resolution time, a mock oracle submits the result (true/false).
+
+Contract verifies oracle signature or direct call (for simplicity).
+
+Winner receives funds.
+
+💡 Display
+
+UI lists:
+
+Open bets (available to join)
+
+Active bets (awaiting resolution)
+
+Resolved bets (show winner)
+
+Each bet shows event, stake, deadline, participants, and state.
+
+🔒 Security basics
+
+Use ReentrancyGuard
+
+Input validation
+
+Owner/oracle modifiers
+
+No upgradeable proxies (for simplicity)
+
+4️⃣ MOCK ORACLE DESIGN
+
+For demo/testnet purposes:
+
+Deploy a MockOracle contract that the developer controls.
+
+Function: setResult(betId, outcome) callable only by oracle owner.
+
+Optionally accept off-chain signature (ECDSA) verification for realism.
+
+In README, explain how Chainlink or real data would be integrated in production.
+
+5️⃣ DISCLAIMER (for README & site footer)
+⚠️ DISCLAIMER
+This project is a non-commercial demonstration built for educational and portfolio purposes.
+It uses testnet tokens only and does not involve real money, gambling, or financial transactions.
+All bets and payouts occur entirely on blockchain testnets (e.g., Sepolia).
+
+6️⃣ README STRUCTURE (for GitHub)
+
+Overview
+
+Short description + screenshot
+
+Tech Stack
+
+Solidity, Hardhat, React, Chainlink (mocked)
+
+Architecture Diagram
+
+(include simple boxes: Frontend ↔ Smart Contracts ↔ Oracle)
+
+How It Works
+
+Bet creation, matching, resolution
+
+Local Setup Instructions
+
+clone, npm install, npx hardhat node, npm run dev
+
+Testnet Deployment
+
+Example contract address + testnet faucet link
+
+Disclaimer
+
+License (MIT)
+
+7️⃣ DELIVERABLES
+
+The AI or dev team should deliver:
+
+✅ Smart contracts (contracts/)
+
+✅ Unit tests (test/)
+
+✅ Deployment scripts (scripts/deploy.js)
+
+✅ Verified contract addresses on Sepolia or Arbitrum testnet
+
+✅ React frontend (frontend/)
+
+✅ README.md with setup + demo instructions
+
+✅ Live frontend link (Vercel/Netlify)
+
+✅ Screenshots for portfolio
+
+8️⃣ BONUS (optional enhancements)
+
+Add price or temperature feed using Chainlink Functions.
+
+Add token-based betting (ERC-20 mock).
+
+Add fee sharing or “house fee” to owner wallet.
+
+Add user profiles (ens lookup, avatar).
+
+Add TheGraph subgraph for fast UI queries.
+
+Add simple AI integration: e.g., let an AI propose event ideas automatically.
+
+9️⃣ PROJECT PROMPT (ready to paste for another AI)
+
+Here’s the short form you can give directly to an AI builder (like “Build me this using these specs”):
+
+Prompt:
+Build a full-stack decentralized prediction dApp for my portfolio.
+It should allow users to create, join, and resolve binary bets (yes/no) about real-world events, using testnet tokens only (no real crypto).
+
+Use Solidity + Hardhat for smart contracts, React (Next.js + Tailwind) for frontend, and integrate a mock oracle contract for result resolution.
+
+The contracts should include a BetFactory that deploys Bet instances with escrow logic (stake, match, resolve).
+
+Deploy everything to Sepolia testnet, verify contracts, and host the frontend on Vercel.
+
+Include:
+
+Unit tests for bet lifecycle
+
+Simple wallet connection
+
+UI for creating/joining/resolving bets
+
+Clear README + disclaimer text
+
+No real gambling or real funds (testnet only)
+
+Name the project “Decentralized Prediction Market (Demo)” and structure it cleanly for portfolio display.

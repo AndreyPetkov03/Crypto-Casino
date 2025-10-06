@@ -1,0 +1,32 @@
+{
+  "name": "crypto-casino-prediction-market",
+  "version": "1.0.0",
+  "description": "Decentralized Prediction Market (Demo) - A testnet-only betting platform for portfolio demonstration",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+  },
+  "keywords": [
+    "solidity",
+    "hardhat",
+    "blockchain",
+    "ethereum",
+    "betting",
+    "prediction-market",
+    "dapp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.3.1"
+  }
+}
