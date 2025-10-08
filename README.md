@@ -4,49 +4,82 @@
 
 A decentralized prediction market where users can create and join binary bets about real-world events using testnet tokens only.
 
-## 🏗️ Project Status: Phase 1 Complete ✅
+## 🏗️ Project Status: Phase 2 Complete ✅
 
-**What's Built:**
+**Phase 1 - Individual Bet Contracts:**
 - ✅ Complete `BetEscrow` smart contract with escrow logic
-- ✅ Comprehensive test suite (13 passing tests) 
-- ✅ Deployment scripts for testnet
 - ✅ Security features (ReentrancyGuard, access control)
 - ✅ OpenZeppelin standards implementation
+
+**Phase 2 - Factory Pattern & Oracle Infrastructure:**
+- ✅ `BetFactory` contract for efficient bet deployment and management
+- ✅ `MockOracle` contract with request/resolution system and batch processing
+- ✅ Comprehensive test suite (50 passing tests)
+- ✅ Enhanced deployment scripts and development tools
 
 ## 🚀 Features
 
 ### 🧠 Smart Contract Features
-- **Individual Bet Management**: Each bet is its own contract instance
-- **Secure Escrow**: Funds are locked until resolution
-- **Oracle Resolution**: Configurable oracle system for bet outcomes
+
+**🏭 BetFactory (Factory Pattern):**
+- **Efficient Deployment**: Create multiple bets through a single factory
+- **Bet Management**: Track, query, and paginate all created bets
+- **Parameter Control**: Configurable stake limits and fee percentages
+- **User Tracking**: Monitor all bets created by each user
+- **Access Control**: Owner functions for oracle and parameter management
+
+**🔮 MockOracle (Resolution System):**
+- **Request System**: Request resolution for bet outcomes
+- **Batch Processing**: Resolve multiple bets in a single transaction
+- **Multi-Resolver**: Support multiple authorized resolvers
+- **Emergency Functions**: Owner override capabilities for edge cases
+
+**💰 BetEscrow (Individual Bets):**
+- **Secure Escrow**: Funds locked until resolution with ReentrancyGuard
 - **Bet Lifecycle**: Open → Matched → Resolved/Cancelled
-- **Fee System**: Configurable fee percentage
-- **Security**: ReentrancyGuard protection and input validation
+- **Oracle Integration**: Automated resolution through oracle system
+- **Fee Distribution**: Configurable fees sent to contract owner
 
 ### 🔧 Key Functions
+
+**Factory Operations:**
+- `createBet()`: Deploy new bet through factory
+- `getBet(betId)`: Get bet information by ID
+- `getUserBets(user)`: Get all bets created by user
+- `getActiveBets()`: Get paginated list of active bets
+
+**Oracle Operations:**
+- `requestResolution()`: Request bet outcome resolution
+- `resolveBet()`: Resolve individual bet with true/false result
+- `batchResolveBets()`: Resolve multiple bets efficiently
+
+**Individual Bet Operations:**
 - `fundBet()`: Maker funds their side of the bet
-- `joinBet()`: Taker joins by matching the stake  
-- `cancelBet()`: Maker can cancel unmatched bets
-- `resolveBet()`: Oracle resolves with true/false outcome
+- `joinBet()`: Taker matches the stake to activate bet
+- `cancelBet()`: Maker cancels unmatched bets
 
 ## 🏛️ Architecture
 
 ```
-Frontend (Phase 2) ↔ BetFactory (Phase 2) ↔ BetEscrow ↔ MockOracle
-                                              ↓
-                                         Testnet (Sepolia)
+Frontend (Phase 3) ↔ BetFactory ↔ BetEscrow ↔ MockOracle
+                          ↓              ↓           ↓
+                      User Bets → Individual Bets → Resolutions
+                          ↓              ↓           ↓
+                         Testnet (Sepolia) Ready
 ```
 
-**Current Implementation:**
-- `BetEscrow.sol`: Individual bet contract with full lifecycle management
-- Test suite covering all major scenarios
-- Deployment scripts for local and testnet deployment
+**Current Implementation (Phase 2 Complete):**
+- `BetFactory.sol`: Factory pattern for efficient bet deployment
+- `MockOracle.sol`: Request/resolution system with batch processing
+- `BetEscrow.sol`: Individual bet contracts with full lifecycle
+- Comprehensive test suite with 50 passing tests
+- Enhanced deployment scripts and development tools
 
-**Planned (Phase 2):**
-- `BetFactory.sol`: Deploy and manage multiple bets
-- `MockOracle.sol`: Proper oracle infrastructure  
+**Planned (Phase 3):**
 - Frontend: Next.js + TypeScript + TailwindCSS
 - Wallet Integration: Wagmi + RainbowKit
+- UI Components: Bet creation, joining, and oracle dashboard
+- Testnet Deployment: Live demo on Sepolia
 
 ## 🛠️ Tech Stack
 
@@ -64,7 +97,7 @@ Frontend (Phase 2) ↔ BetFactory (Phase 2) ↔ BetEscrow ↔ MockOracle
 ## 📊 Test Results
 
 ```bash
-  BetEscrow
+  BetEscrow (Individual Bet Contracts)
     Deployment
       ✔ Should set the correct bet parameters
       ✔ Should set the correct oracle and fee
@@ -83,7 +116,38 @@ Frontend (Phase 2) ↔ BetFactory (Phase 2) ↔ BetEscrow ↔ MockOracle
       ✔ Should not allow non-oracle to resolve bet  
       ✔ Should not allow resolution before resolution time
 
-  13 passing (706ms)
+  BetFactory (Factory Pattern)
+    Deployment
+      ✔ Should set the correct initial parameters
+      ✔ Should authorize the initial oracle
+    Bet Creation
+      ✔ Should create a new bet successfully
+      ✔ Should increment bet ID for subsequent bets
+      ✔ Should reject bets with stake amount too low/high
+      ✔ Should reject bets with resolution time too soon
+    Bet Retrieval & Management
+      ✔ Should return correct bet information
+      ✔ Should return user bets correctly
+      ✔ Should return active bets with pagination
+    Owner Functions & Integration
+      ✔ Should allow owner to update parameters
+      ✔ Should create functional BetEscrow contracts
+
+  MockOracle (Resolution System)
+    Resolution Requests
+      ✔ Should create resolution request successfully
+      ✔ Should return correct request details
+    Bet Resolution
+      ✔ Should resolve bet successfully with true/false result
+      ✔ Should remove request from pending list after resolution
+      ✔ Should not allow unauthorized resolver to resolve
+    Batch Resolution
+      ✔ Should batch resolve multiple bets
+    Authorization Management
+      ✔ Should allow owner to authorize resolver
+      ✔ Should allow authorized resolver to resolve bets
+
+  50 passing (1s) - Phase 2 Complete ✅
 ```
 
 ## 🚀 Quick Start
@@ -112,11 +176,16 @@ npx hardhat test
 # Start local hardhat node
 npx hardhat node
 
-# Deploy to local network (in another terminal)
-npx hardhat run scripts/deploy.js
+# Deploy Phase 2 contracts to local network (in another terminal)
+npx hardhat run scripts/deployPhase2.js
 
 # Deploy to Sepolia testnet (requires .env setup)
-npx hardhat run scripts/deploy.js --network sepolia
+npx hardhat run scripts/deployPhase2.js --network sepolia
+
+# Run specific test suites
+npm run test:factory    # Test BetFactory
+npm run test:oracle     # Test MockOracle  
+npm run test:escrow     # Test BetEscrow
 ```
 
 ### Environment Setup
@@ -131,11 +200,11 @@ npx hardhat run scripts/deploy.js --network sepolia
 
 ## 📝 How It Works
 
-1. **Create Bet**: User deploys a `BetEscrow` contract with event details
-2. **Fund Bet**: Maker sends their stake to the contract
+1. **Create Bet**: User calls `BetFactory.createBet()` with event details and stake amount
+2. **Fund Bet**: Maker sends their stake to the newly deployed `BetEscrow` contract
 3. **Join Bet**: Another user matches the stake to activate the bet
-4. **Wait**: Bet remains active until resolution time
-5. **Resolve**: Oracle determines outcome and winner receives funds
+4. **Request Resolution**: Oracle requests resolution when event time arrives
+5. **Resolve**: Authorized resolver determines outcome and winner receives funds
 
 ## 🔒 Security Features
 
@@ -143,34 +212,48 @@ npx hardhat run scripts/deploy.js --network sepolia
 - **Access Control**: Only authorized addresses can perform critical functions
 - **Input Validation**: All inputs are validated before processing
 - **OpenZeppelin Standards**: Built on battle-tested contract libraries
-- **Comprehensive Testing**: 13 test cases covering edge cases
+- **Comprehensive Testing**: 50 test cases covering all functionality and edge cases
 
-## 🎯 Next Steps (Phase 2)
+## 🎯 Next Steps (Phase 3)
 
-1. **BetFactory Contract**: Deploy and manage multiple bets
-2. **MockOracle Contract**: Proper oracle infrastructure
-3. **Frontend Development**: Next.js + TypeScript + TailwindCSS
-4. **Wallet Integration**: Wagmi + RainbowKit  
-5. **UI Components**: Bet creation, joining, dashboard
-6. **Testnet Deployment**: Live demo on Sepolia
+1. **Frontend Development**: Next.js + TypeScript + TailwindCSS application
+2. **Wallet Integration**: Wagmi + RainbowKit for seamless wallet connection
+3. **UI Components**: 
+   - Bet creation form with validation
+   - Active bets dashboard with real-time updates
+   - Join bet interface with stake matching
+   - Oracle resolution admin panel
+4. **Enhanced Features**:
+   - Real-time bet status updates
+   - User bet history and statistics
+   - Event categorization and filtering
+5. **Production Deployment**: 
+   - Deploy contracts to Sepolia testnet
+   - Verify contracts on Etherscan
+   - Host frontend on Vercel with live demo
 
 ## 📋 Project Structure
 
 ```
 crypto-casino/
 ├── contracts/
-│   └── BetEscrow.sol       # Individual bet contract
+│   ├── BetEscrow.sol       # Individual bet contract with escrow logic
+│   ├── BetFactory.sol      # Factory for deploying multiple bets
+│   └── MockOracle.sol      # Oracle system for bet resolution
 ├── test/
-│   └── BetEscrow.test.js   # Comprehensive test suite
+│   ├── BetEscrow.test.js   # Individual bet contract tests (13 tests)
+│   ├── BetFactory.test.js  # Factory pattern tests (15 tests)
+│   └── MockOracle.test.js  # Oracle resolution tests (22 tests)
 ├── scripts/
-│   └── deploy.js           # Deployment script
+│   ├── deploy.js           # Original deployment script
+│   └── deployPhase2.js     # Complete Phase 2 deployment
 ├── artifacts/              # Compiled contracts
 ├── cache/                  # Hardhat cache
 ├── .env.example           # Environment template
 ├── .gitignore             # Git ignore rules
 ├── hardhat.config.js      # Hardhat configuration
-├── package.json           # Dependencies
-├── PROGRESS.md            # Development progress
+├── package.json           # Dependencies with enhanced scripts
+├── PROGRESS.md            # Development progress tracking
 └── README.md              # This file
 ```
 
