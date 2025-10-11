@@ -1,9 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { useAccount } from 'wagmi';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
 
 export default function Home() {
   const [count, setCount] = useState(0);
+  const { isConnected, address } = useAccount();
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -17,6 +20,18 @@ export default function Home() {
         <div className="text-center">
           <p className="text-green-400 mb-4">✅ Basic Next.js page working!</p>
           <p className="text-blue-400 mb-4">✅ React state working!</p>
+          <p className="text-purple-400 mb-4">✅ Web3 setup working!</p>
+          
+          <div className="mb-8">
+            <ConnectButton />
+          </div>
+          
+          {isConnected && (
+            <div className="mb-4">
+              <p className="text-yellow-400">Connected: {address?.slice(0, 6)}...{address?.slice(-4)}</p>
+            </div>
+          )}
+          
           <div className="flex items-center justify-center space-x-4">
             <button 
               onClick={() => setCount(count - 1)}
