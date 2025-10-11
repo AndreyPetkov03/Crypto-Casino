@@ -8,7 +8,6 @@ import {
 } from '@rainbow-me/rainbowkit';
 import { WagmiProvider } from 'wagmi';
 import {
-  hardhat,
   sepolia,
 } from 'wagmi/chains';
 import {
@@ -19,7 +18,7 @@ import {
 const config = getDefaultConfig({
   appName: 'Crypto Casino',
   projectId: 'YOUR_PROJECT_ID', // Get this from WalletConnect Cloud
-  chains: [hardhat, sepolia],
+  chains: [sepolia], // Only Sepolia testnet for now
   ssr: true, // If your dApp uses server side rendering (SSR)
 });
 
